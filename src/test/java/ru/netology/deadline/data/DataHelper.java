@@ -1,4 +1,4 @@
-﻿package ru.netology.deadline.data;
+package ru.netology.deadline.data;
 
 public class DataHelper {
     private static final String VALID_LOGIN = "vasya";

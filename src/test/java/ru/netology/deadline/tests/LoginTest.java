@@ -1,4 +1,4 @@
-﻿package ru.netology.deadline.tests;
+package ru.netology.deadline.tests;
 
 import com.codeborne.selenide.Configuration;
 import org.junit.jupiter.api.*;

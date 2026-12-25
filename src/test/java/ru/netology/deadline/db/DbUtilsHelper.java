@@ -1,4 +1,4 @@
-﻿package ru.netology.deadline.db;
+package ru.netology.deadline.db;
 
 import org.apache.commons.dbutils.QueryRunner;
 import org.apache.commons.dbutils.handlers.ScalarHandler;

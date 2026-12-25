@@ -1,4 +1,4 @@
-﻿package ru.netology.deadline.pages;
+package ru.netology.deadline.pages;
 
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
