@@ -37,7 +37,7 @@ public class LoginTest {
         VerificationPage verificationPage = new VerificationPage();
         verificationPage.shouldBeVisible();
 
-        String code = db.getLastVerificationCode(login);
+        String code = DataHelper.getVerificationCode(login);
         Assertions.assertNotNull(code, "Код подтверждения не был сгенерирован в БД");
 
         verificationPage.verify(code);

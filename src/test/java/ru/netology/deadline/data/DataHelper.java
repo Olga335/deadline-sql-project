@@ -1,6 +1,6 @@
 package ru.netology.deadline.data;
 
-import java.util.Random;
+import ru.netology.deadline.db.DbUtilsHelper;
 
 public class DataHelper {
     private DataHelper() {}
@@ -13,10 +13,8 @@ public class DataHelper {
         return "qwerty123";
     }
 
-    public static String getVerificationCode() {
-        // если код должен быть случайным/валидным — можно брать из БД через DbUtilsHelper,
-        // но по замечанию генерация кода должна быть в DataHelper
-        return String.format("%06d", new Random().nextInt(1_000_000));
+    public static String getVerificationCode(String login) {
+        return DbUtilsHelper.getLastVerificationCode(login);
     }
 
     public static String getInvalidCode() {
