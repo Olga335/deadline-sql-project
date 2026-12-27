@@ -1,4 +1,4 @@
-package page;
+package ru.netology.deadline.pages;
 
 import com.codeborne.selenide.SelenideElement;
 import static com.codeborne.selenide.Selenide.$;

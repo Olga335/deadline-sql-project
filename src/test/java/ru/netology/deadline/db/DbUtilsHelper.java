@@ -2,6 +2,7 @@ package ru.netology.deadline.db;
 
 import org.apache.commons.dbutils.QueryRunner;
 import org.apache.commons.dbutils.handlers.ScalarHandler;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -25,10 +26,23 @@ public class DbUtilsHelper {
         }
     }
 
-        public static void clearCodes() {
+    public static void clearCodes() {
         String sql = "DELETE FROM auth_codes";
         try (Connection conn = getConnection()) {
             new QueryRunner().update(conn, sql);
+        } catch (SQLException e) {
+            throw new RuntimeException("Ошибка при очистке БД: " + e.getMessage(), e);
+        }
+    }
+
+    public static void cleanDatabase() {
+        try (Connection conn = getConnection()) {
+            QueryRunner runner = new QueryRunner();
+            // Порядок важен: сначала зависимые таблицы, users — последней
+            runner.update(conn, "DELETE FROM auth_codes");
+            runner.update(conn, "DELETE FROM card_transactions");
+            runner.update(conn, "DELETE FROM cards");
+            runner.update(conn, "DELETE FROM users");
         } catch (SQLException e) {
             throw new RuntimeException("Ошибка при очистке БД: " + e.getMessage(), e);
         }
