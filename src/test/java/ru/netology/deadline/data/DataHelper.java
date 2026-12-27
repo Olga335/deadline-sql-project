@@ -1,18 +1,25 @@
 package ru.netology.deadline.data;
 
+import java.util.Random;
+
 public class DataHelper {
-    private static final String VALID_LOGIN = "vasya";
-    private static final String VALID_PASSWORD = "qwerty123";
+    private DataHelper() {}
 
     public static String getValidLogin() {
-        return VALID_LOGIN;
+        return "vasya";
     }
 
     public static String getValidPassword() {
-        return VALID_PASSWORD;
+        return "qwerty123";
     }
 
-    public static String getInvalidPassword() {
-        return "wrong_password";
+    public static String getVerificationCode() {
+        // если код должен быть случайным/валидным — можно брать из БД через DbUtilsHelper,
+        // но по замечанию генерация кода должна быть в DataHelper
+        return String.format("%06d", new Random().nextInt(1_000_000));
+    }
+
+    public static String getInvalidCode() {
+        return "000000";
     }
 }
